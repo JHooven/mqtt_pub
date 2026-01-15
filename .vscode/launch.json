@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "Debug Both MQTT Projects",
+      "configurations": ["Debug mqtt_pub", "Debug mqtt_sub"]
+    }
+  ],
+  "configurations": [
+    {
+      "name": "Debug mqtt_pub",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/debug/mqtt_pub",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "cargo": {
+        "args": ["build"]
+      },
+      "preLaunchTask": "Run mqtt_pub"
+    },
+    {
+      "name": "Debug mqtt_sub",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/../mqtt_sub/target/debug/mqtt_sub",
+      "args": [],
+      "cwd": "${workspaceFolder}/../mqtt_sub",
+      "cargo": {
+        "args": ["build"]
+      },
+      "preLaunchTask": "Run mqtt_sub"
+    }
+  ]
+}
